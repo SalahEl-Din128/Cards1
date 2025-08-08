@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animal Slideshow</title>
+<style>
+  body {
+    margin: 0;
+    background: #000;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  #slideshow {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    position: relative;
+    cursor: pointer;
+  }
+  #slideshow.show {
+    opacity: 1;
+  }
+  #endButtons {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    gap: 10px;
+  }
+  #endButtons button {
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div id="slideshow"></div>
+<div id="endButtons">
+  <button onclick="retry()">Retry</button>
+  <button onclick="exit()">Exit</button>
+</div>
+
+<script>
+const animals = [
+  { en: "Welcome To Animal Cards", ar: "مرحبا بكم" },
+  { en: "Lion", ar: "أسد" },
+  { en: "Tiger", ar: "نمر" },
+  { en: "Elephant", ar: "فيل" },
+  { en: "Giraffe", ar: "زرافة" },
+  { en: "Monkey", ar: "قرد" },
+  { en: "Bear", ar: "دب" },
+  { en: "Horse", ar: "حصان" },
+  { en: "Donkey", ar: "حمار" },
+  { en: "Camel", ar: "جمل" },
+  { en: "Deer", ar: "غزال" },
+  { en: "Rabbit", ar: "أرنب" },
+  { en: "Dog", ar: "كلب" },
+  { en: "Cat", ar: "قطة" },
+  { en: "Sheep", ar: "خروف" },
+  { en: "Cow", ar: "بقرة" },
+  { en: "Goat", ar: "ماعز" },
+  { en: "Chicken", ar: "دجاجة" },
+  { en: "Rooster", ar: "ديك" },
+  { en: "Duck", ar: "بطة" },
+  { en: "Goose", ar: "وزة" },
+  { en: "Fox", ar: "ثعلب" },
+  { en: "Frog", ar: "ضفدع" },
+  { en: "Turtle", ar: "سلحفاة" },
+  { en: "Crocodile", ar: "تمساح" },
+  { en: "Eagle", ar: "نسر" },
+  { en: "Owl", ar: "بومة" },
+  { en: "Panther", ar: "ببر" },
+  { en: "Fish", ar: "سمكة" },
+  { en: "Dolphin", ar: "دولفين" },
+  { en: "Whale", ar: "حوت" },
+  { en: "Shark", ar: "قرش" },
+  { en: "Penguin", ar: "بطريق" },
+  { en: "Seal", ar: "فقمة" },
+  { en: "Hippopotamus", ar: "فرس النهر" },
+  { en: "Rhinoceros", ar: "وحيد القرن" },
+  { en: "Bee", ar: "نحلة" },
+  { en: "Butterfly", ar: "فراشة" },
+  { en: "Ant", ar: "نملة" },
+  { en: "Fly", ar: "ذبابة" },
+  { en: "Mosquito", ar: "بعوضة" },
+  { en: "Parrot", ar: "طائر الببغاء" },
+  { en: "Turkey", ar: "ديك رومي" },
+  { en: "Peacock", ar: "طاووس" },
+  { en: "Ostrich", ar: "نعامة" },
+  { en: "Kangaroo", ar: "كنغر" },
+  { en: "Alligator", ar: "تمساح بحري" },
+  { en: "Panda", ar: "دب باندا" },
+  { en: "Bat", ar: "خفاش" },
+  { en: "Grasshopper", ar: "جرادة" },
+  { en: "Snake", ar: "ثعبان" },
+  { en: "The Finish", ar: "النهاية" }
+];
+
+let currentIndex = 0;
+const slideshow = document.getElementById('slideshow');
+const endButtons = document.getElementById('endButtons');
+
+function showImage(index) {
+  if (index >= animals.length) {
+    endButtons.style.display = 'flex';
+    return;
+  }
+  endButtons.style.display = 'none';
+  slideshow.classList.remove('show');
+  setTimeout(() => {
+    slideshow.style.backgroundImage = `url('images/${index}.jpg')`;
+    slideshow.classList.add('show');
+    speakBoth(animals[index].en, animals[index].ar);
+  }, 200);
+}
+
+function speakBoth(english, arabic) {
+  const en = new SpeechSynthesisUtterance(english);
+  en.lang = 'en-US';
+  const ar = new SpeechSynthesisUtterance(arabic);
+  ar.lang = 'ar-EG';
+  speechSynthesis.cancel();
+  speechSynthesis.speak(en);
+  en.onend = () => {
+    speechSynthesis.speak(ar);
+  };
+}
+
+slideshow.addEventListener('click', (e) => {
+  const clickX = e.clientX;
+  const middle = window.innerWidth / 2;
+  if (clickX > middle) {
+    currentIndex++;
+  } else {
+    currentIndex--;
+    if (currentIndex < 0) currentIndex = 0;
+  }
+  showImage(currentIndex);
+});
+
+function retry() {
+  currentIndex = 0;
+  showImage(currentIndex);
+}
+
+function exit() {
+  window.close();
+}
+
+showImage(currentIndex);
+</script>
+
+</body>
+</html>
